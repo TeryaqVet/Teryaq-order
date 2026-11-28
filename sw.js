@@ -1,4 +1,4 @@
-const CACHE_NAME = "teryaq-v1";
+const CACHE_NAME = "teryaq-v2";
 
 const FILES_TO_CACHE = [
   "./",
