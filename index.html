@@ -227,4 +227,86 @@ document.getElementById('customItem').value='';
 
 function addToCart(name){
 let x=cart.find(i=>i.name===name);
-if(x)x
+if(x)x.qty++;
+else cart.push({name,qty:1});
+renderCart();
+toast('تمت الإضافة إلى السلة');
+}
+
+function changeQty(i,d){
+cart[i].qty+=d;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function renderCart(){
+document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+document.getElementById('cartItems').innerHTML=cart.length?
+cart.map((x,i)=>`
+<div class="cart-row">
+<strong>${x.name}</strong>
+<div class="qty">
+<button onclick="changeQty(${i},-1)">−</button>
+<b>${x.qty}</b>
+<button onclick="changeQty(${i},1)">+</button>
+</div>
+</div>`).join(''):
+'<div class="empty">السلة فارغة حاليًا. اختار أصنافك من الأقسام.</div>';
+document.getElementById('sendBtn').disabled=!cart.length;
+}
+
+function toast(t){
+let e=document.getElementById('toast');
+e.textContent=t;
+e.style.display='block';
+setTimeout(()=>e.style.display='none',1800);
+}
+
+function sendOrder(){
+let name=document.getElementById('customer').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+
+if(!name||!phone||!address){
+toast('من فضلك أكمل الاسم ورقم الموبايل والعنوان');
+return;
+}
+
+if(!cart.length)return;
+
+let lines=cart.map((x,i)=>`${i+1}- ${x.name} | الكمية: ${x.qty}`).join('\n');
+
+let msg=`طلب جديد من تطبيق ترياق 🟢
+
+الاسم: ${name}
+رقم الموبايل: ${phone}
+العنوان: ${address}
+اسم المزرعة/العيادة: ${document.getElementById('area').value.trim()||'—'}
+
+الأصناف المطلوبة:
+${lines}
+
+ملاحظات: ${document.getElementById('notes').value.trim()||'لا يوجد'}
+
+برجاء تأكيد توافر الأصناف والتكلفة وميعاد التوصيل.`;
+
+window.open('https://wa.me/201003433778?text='+encodeURIComponent(msg),'_blank');
+}
+
+selectCat('pets');
+renderCart();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./sw.js")
+.then(() => console.log("Teryaq App Ready"))
+.catch(error => console.log("Service Worker Error:",error));
+});
+}
+</script>
+
+</body>
+</html>
+```
