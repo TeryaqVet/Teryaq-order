@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18794e">
+<title>TERYAQ | ترياق</title>
+<style>
+:root{--green:#18794e;--deep:#105b3a;--orange:#f28b24;--cream:#fffaf2;--ink:#203329;--muted:#6e7d73;--line:#e7eee8}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(130deg,var(--deep),var(--green));color:white;padding:24px 16px 30px;border-radius:0 0 28px 28px}
+.wrap{max-width:1050px;margin:auto;padding:0 15px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:28px;font-weight:900;letter-spacing:1px}.brand span{color:#ffc078}.tag{font-size:13px;opacity:.9;margin-top:5px}
+.cart-pill{border:1px solid #ffffff66;background:#ffffff18;color:#fff;padding:10px 14px;border-radius:30px;font-weight:bold}
+.hero{padding:28px 0 4px}.hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 9px}.hero p{margin:0;color:#e4f2e9;line-height:1.8}
+main{padding:22px 0 60px}.search{width:100%;border:1px solid var(--line);padding:15px 17px;border-radius:15px;font-size:16px;background:white;outline-color:var(--green);margin-bottom:20px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 13px}.section-title h2{font-size:21px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat{border:2px solid transparent;background:white;border-radius:18px;padding:17px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 16px #173b2410;transition:.15s}
+.cat.active{border-color:var(--orange);background:#fff8ee}.cat .emoji{font-size:32px;display:block;margin-bottom:8px}.cat b{display:block;font-size:16px}.cat small{color:var(--muted);display:block;margin-top:5px}
+.panel{margin-top:20px;background:white;border-radius:20px;padding:18px;box-shadow:0 4px 18px #173b240b}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h3{margin:0;font-size:20px}.count{font-size:12px;color:var(--muted)}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:15px}
+.group{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfefc}.group h4{margin:0 0 6px;font-size:15px}.group p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 12px}
+button{font-family:inherit;cursor:pointer}.add{border:0;background:var(--green);color:white;border-radius:10px;padding:9px 13px;font-weight:bold}.add:hover{background:var(--deep)}
+.manual{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.manual input{flex:1;min-width:150px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.cart{margin-top:20px}.cart-items{display:grid;gap:9px;margin:14px 0}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.cart-row strong{font-size:14px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;border-radius:8px;width:28px;height:28px;background:#edf5ef;color:var(--deep);font-size:18px}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.form input,.form textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:14px}.form textarea{grid-column:1/-1;min-height:75px;resize:vertical}
+.send{width:100%;border:0;background:#20a85a;color:white;font-size:17px;font-weight:bold;padding:15px;border-radius:13px;margin-top:13px}.send:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d2a;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:9}
+@media(max-width:600px){.categories{gap:7px}.cat{padding:13px 5px}.cat .emoji{font-size:27px}.cat b{font-size:13px}.cat small{font-size:10px}.groups{grid-template-columns:1fr}.form{grid-template-columns:1fr}.form textarea{grid-column:auto}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">TER<span>YAQ</span></div><div class="tag">ترياق للعيادات والصيدلة البيطرية</div></div><button class="cart-pill" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 السلة <span id="cartCount">0</span></button></div>
+ <div class="hero"><h1>كل احتياجات حيوانك في مكان واحد</h1><p>اختار القسم، ضيف طلبك للسلة، وابعت طلبك مباشرة على واتساب ترياق.</p></div>
+</div></header>
+<main class="wrap">
+ <input id="search" class="search" placeholder="🔎 ابحث عن قسم أو صنف..." oninput="renderGroups()">
+ <div class="section-title"><h2>اختار القسم</h2><span class="hint">ابدأ من هنا</span></div>
+ <div class="categories">
+  <button class="cat active" data-cat="pets" onclick="selectCat('pets')"><span class="emoji">🐾</span><b>PETs</b><small>حيوانات أليفة</small></button>
+  <button class="cat" data-cat="poultry" onclick="selectCat('poultry')"><span class="emoji">🐔</span><b>POULTRY</b><small>دواجن</small></button>
+  <button class="cat" data-cat="large" onclick="selectCat('large')"><span class="emoji">🐄</span><b>LARGE</b><small>حيوانات المزرعة</small></button>
+ </div>
+ <section class="panel">
+  <div class="panel-head"><h3 id="catTitle">🐾 قسم الحيوانات الأليفة</h3><span class="count">اختار المجموعة المطلوبة</span></div>
+  <div id="groups" class="groups"></div>
+  <div class="manual"><input id="customItem" placeholder="مش لاقي الصنف؟ اكتب اسمه هنا"><button class="add" onclick="addCustom()">+ أضف للسلة</button></div>
+ </section>
+ <section class="panel cart" id="cart">
+  <div class="panel-head"><h3>🛒 طلباتي</h3><span class="count">راجع الكميات قبل الإرسال</span></div>
+  <div id="cartItems" class="cart-items"><div class="empty">السلة فارغة حاليًا. اختار أصنافك من الأقسام.</div></div>
+  <div class="section-title"><h2>بيانات التوصيل</h2></div>
+  <div class="form">
+   <input id="customer" placeholder="الاسم بالكامل *">
+   <input id="phone" inputmode="tel" placeholder="رقم الموبايل *">
+   <input id="address" placeholder="العنوان / المنطقة *">
+   <input id="area" placeholder="اسم المزرعة أو العيادة (اختياري)">
+   <textarea id="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+  </div>
+  <button id="sendBtn" class="send" onclick="sendOrder()" disabled>إرسال الطلب على واتساب</button>
+ </section>
+</main>
+<footer>TERYAQ © ترياق — للطلبات والاستفسارات عبر واتساب 01003433778</footer>
+<div class="toast" id="toast"></div>
+<script>
+const catalog={
+ pets:{title:"🐾 قسم الحيوانات الأليفة",groups:[
+ ["الأدوية البيطرية","أدوية ومستلزمات علاجية للحيوانات الأليفة"],
+ ["الأغذية","دراي فود، ويت فود، بدائل غذائية"],
+ ["النظافة والعناية","شامبو، عناية بالفرو، ومنتجات النظافة"],
+ ["الرمل ومستلزمات القطط","رمل قطط، ليتربوكس ومستلزماته"],
+ ["الإكسسوارات","أطواق، أطقم، ألعاب وأدوات"],
+ ["مستلزمات العيادات","مستهلكات وأدوات بيطرية"]]},
+ poultry:{title:"🐔 قسم الدواجن",groups:[
+ ["الأدوية البيطرية","مستحضرات بيطرية للدواجن حسب الاستخدام"],
+ ["الفيتامينات والأملاح","فيتامينات، أملاح ومعادن"],
+ ["الإضافات العلفية","محسنات أداء وإضافات أعلاف"],
+ ["مطهرات وتعقيم","مطهرات ومستلزمات الأمن الحيوي"],
+ ["التحصينات ومستلزماتها","مستلزمات برامج التحصين"],
+ ["معدات ومستلزمات المزارع","أدوات ومستلزمات تشغيل المزرعة"]]},
+ large:{title:"🐄 قسم حيوانات المزرعة",groups:[
+ ["الأدوية البيطرية","مستحضرات بيطرية للأبقار والجاموس والأغنام والماعز"],
+ ["الإضافات العلفية","محسنات وإضافات الأعلاف"],
+ ["الفيتامينات والمعادن","فيتامينات وأملاح ومعادن"],
+ ["العناية بالحافر والضرع","مستلزمات العناية والنظافة"],
+ ["التغذية والأعلاف","مكملات ومستلزمات التغذية"],
+ ["مستلزمات المزارع","أدوات ومستهلكات بيطرية للمزارع"]]}
+};
+let active='pets', cart=[];
+function selectCat(c){active=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));document.getElementById('catTitle').textContent=catalog[c].title;document.getElementById('customItem').placeholder='اكتب اسم الصنف المطلوب في '+(c==='pets'?'قسم PETs':c==='poultry'?'قسم الدواجن':'قسم LARGE');renderGroups()}
+function renderGroups(){let q=document.getElementById('search').value.trim().toLowerCase();let list=catalog[active].groups.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q));document.getElementById('groups').innerHTML=list.map((g)=>`<article class="group"><h4>${g[0]}</h4><p>${g[1]}</p><button class="add" onclick="addItem('${active}','${g[0]}')">+ أضف طلب من المجموعة</button></article>`).join('')||'<div class="empty">لا توجد نتائج في هذا القسم.</div>'}
+function addItem(cat,name){let label=(cat==='pets'?'PETs':cat==='poultry'?'دواجن':'LARGE')+' – '+name;addToCart(label)}
+function addCustom(){let v=document.getElementById('customItem').value.trim();if(!v){toast('اكتب اسم الصنف أولاً');return}addItem(active,v);document.getElementById('customItem').value=''}
+function addToCart(name){let x=cart.find(i=>i.name===name);if(x)x.qty++;else cart.push({name,qty:1});renderCart();toast('تمت الإضافة إلى السلة')}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
+function renderCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><strong>${x.name}</strong><div class="qty"><button onclick="changeQty(${i},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${i},1)">+</button></div></div>`).join(''):'<div class="empty">السلة فارغة حاليًا. اختار أصنافك من الأقسام.</div>';document.getElementById('sendBtn').disabled=!cart.length}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function sendOrder(){let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim();if(!name||!phone||!address){toast('من فضلك أكمل الاسم ورقم الموبايل والعنوان');return}if(!cart.length)return;let lines=cart.map((x,i)=>`${i+1}- ${x.name} | الكمية: ${x.qty}`).join('\n');let msg=`طلب جديد من تطبيق ترياق 🟢\n\nالاسم: ${name}\nرقم الموبايل: ${phone}\nالعنوان: ${address}\nاسم المزرعة/العيادة: ${document.getElementById('area').value.trim()||'—'}\n\nالأصناف المطلوبة:\n${lines}\n\nملاحظات: ${document.getElementById('notes').value.trim()||'لا يوجد'}\n\nبرجاء تأكيد توافر الأصناف والتكلفة وميعاد التوصيل.`;
+window.open('https://wa.me/201003433778?text='+encodeURIComponent(msg),'_blank')}
+selectCat('pets');renderCart();
+</script>
+</body></html>
