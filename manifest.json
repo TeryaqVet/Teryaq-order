@@ -1,23 +1,25 @@
 {
   "name": "صيدلية وعيادة ترياق البيطرية",
   "short_name": "ترياق",
-  "description": "صيدلية ترياق البيطرية - طلب الأدوية والمستلزمات",
+  "description": "صيدلية ترياق البيطرية",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#187a45",
+  "theme_color": "#18794e",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./teryaq-logo.png.jpg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./teryaq-logo.png.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
